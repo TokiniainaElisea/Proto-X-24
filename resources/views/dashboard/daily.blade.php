@@ -13,6 +13,11 @@
 
     </div>
 
+    <div class="dropdown">
+        <a href="{{ route('sync') }}" class="btn btn-secondary"> <i class="bi bi-arrow-repeat"> </i> Synchroniser </a>
+    </div>
+
+
 </div>
 
 <div class="row g-4">
@@ -34,7 +39,7 @@
 
                         <div class="fs-3 fw-bold text-primary">
 
-                            {{ number_format($dailyResume ?? 0,0,',',' ') }}
+                            {{ number_format($dailyResume ?? 0, 0, ',', ' ') }}
 
                             <small class="fs-6">Ar</small>
 
@@ -145,7 +150,7 @@
 
                         <div class="fs-3 fw-bold text-warning">
 
-                            {{ number_format($meanSale ?? 0,0,',',' ') }}
+                            {{ number_format($meanSale ?? 0, 0, ',', ' ') }}
 
                             <small class="fs-6">Ar</small>
 

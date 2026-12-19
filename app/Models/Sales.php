@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\HasSyncId;
 use App\Models\Client;
 use App\Models\SaleDetail;
 use Illuminate\Database\Eloquent\Model;
 
 class Sales extends Model
 {
+    use HasSyncId;
     protected $fillable = [
         'client_id',
         'status',
@@ -15,7 +17,9 @@ class Sales extends Model
         'total_price',
         'note',
         'payment_method',
-        'sale_reference'
+        'sale_reference',
+        'sync_id', 
+        'synced_at'
     ];
 
     public function saledetail(){

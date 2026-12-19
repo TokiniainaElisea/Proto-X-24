@@ -11,6 +11,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProviderController;
 use App\Http\Controllers\SalesController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\SyncController;
 use App\Models\Stock\Category;
 use Illuminate\Support\Facades\Route;
 
@@ -184,3 +185,8 @@ Route::prefix('/expenses')->controller(ExpensesController::class)->group(functio
     //modifier
     Route::put('/update/{expense}', 'update_expense')->name('update_expense');
 });
+
+//sync controller
+Route::get('/sync', [SyncController::class, 'sync'])->name('sync');
+Route::get('/sync/export', [SyncController::class, 'export'])->name('sync.export');
+Route::post('/sync/import', [SyncController::class, 'import'])->name('sync.import');

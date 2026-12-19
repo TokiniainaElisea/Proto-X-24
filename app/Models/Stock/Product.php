@@ -2,6 +2,7 @@
 
 namespace App\Models\Stock;
 
+use App\HasSyncId;
 use App\Models\SaleDetail;
 use App\Models\Stock\Category;
 use App\Models\Stock\Detail;
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
+    use HasSyncId;
     //
     protected $fillable = [
         'name_product',
@@ -19,7 +21,9 @@ class Product extends Model
         'provider_id',
         'image_path',
         'category_id',
-        'detail_id'
+        'detail_id',
+        'sync_id', 
+        'synced_at'
     ];
 
     public function category(){
